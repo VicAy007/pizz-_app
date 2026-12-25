@@ -11,7 +11,7 @@ class RecipeItemWidget extends StatelessWidget {
       margin: EdgeInsets.all(8),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: Colors.black, width: 1),
+        side: const BorderSide(color: Colors.grey, width: 1),
       ),
       elevation: 5,
       child: Row(
@@ -23,7 +23,7 @@ class RecipeItemWidget extends StatelessWidget {
             height: 100,
           ),
           Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
 
