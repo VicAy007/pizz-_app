@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pizza_resto/models/recipe.dart';
-import 'package:pizza_resto/widgets/recipe_screen.dart';
+import 'package:pizza_resto/screens/recipe_screen.dart';
 
 void main() {
   runApp(const MyApp());
