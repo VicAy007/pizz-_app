@@ -2,9 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pizza_resto/models/recipe.dart';
 import 'package:pizza_resto/widgets/recipe_item_widget.dart';
 
-class RecipeListScreen extends StatelessWidget {
-  RecipeListScreen({super.key});
+class RecipeListScreen extends StatefulWidget {
+  const RecipeListScreen({super.key});
 
+  @override
+  State<RecipeListScreen> createState() => _RecipeListScreenState();
+}
+
+class _RecipeListScreenState extends State<RecipeListScreen> {
   final List<Recipe> recipes = [
     Recipe(
       'Pizza facile',
@@ -77,7 +82,23 @@ class RecipeListScreen extends StatelessWidget {
       body: ListView.builder(
         itemCount: recipes.length,
         itemBuilder: (context, index) {
-          return RecipeItemWidget(recipe: recipes[index]);
+          final recipe = recipes[index];
+          return Dismissible(
+            key: ValueKey(recipe.title),
+            onDismissed: (direction) {
+              setState(() {
+                recipes.removeAt(index);
+              });
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('${recipe.title} supprimé(e)')),
+              );
+            },
+            background: Container(
+              color: Colors.red,
+              child: Positioned(child: Icon(Icons.delete)),
+            ),
+            child: RecipeItemWidget(recipe: recipe),
+          );
         },
       ),
     );

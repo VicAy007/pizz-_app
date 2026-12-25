@@ -9,6 +9,10 @@ class RecipeItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.all(8),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Colors.black, width: 1),
+      ),
       elevation: 5,
       child: Row(
         children: [
