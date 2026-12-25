@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pizza_resto/models/recipe.dart';
+import 'package:pizza_resto/provider/favoriteChangeNotifier.dart';
 import 'package:pizza_resto/widgets/favorite_widget.dart';
 import 'package:provider/provider.dart';
 
@@ -41,10 +42,7 @@ class RecipeScreen extends StatelessWidget {
               ],
             ),
           ),
-          FavoriteWidget(
-            isFavorite: recipe.isFavorite,
-            favoriteCount: recipe.favoriteCount,
-          ),
+          FavoriteIconWidget(isFavorite: recipe.isFavorite),
         ],
       ),
     );
@@ -53,27 +51,31 @@ class RecipeScreen extends StatelessWidget {
       padding: const EdgeInsets.all(32),
       child: Text(recipe.description, softWrap: true),
     );
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.orange,
-        centerTitle: true,
-        title: Text(
-          'Mes recettes',
-          style: TextStyle(fontWeight: FontWeight.w500),
-        ),
-      ),
-      body: ListView(
-        children: [
-          Image.asset(
-            recipe.imageUrl,
-            width: 600,
-            height: 260,
-            fit: BoxFit.cover,
+    return ChangeNotifierProvider(
+      create: (context) =>
+          Favoritechangenotifier(recipe.favoriteCount, recipe.isFavorite),
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.orange,
+          centerTitle: true,
+          title: Text(
+            'Mes recettes',
+            style: TextStyle(fontWeight: FontWeight.w500),
           ),
-          titleSection,
-          buttonSection,
-          descriptionSection,
-        ],
+        ),
+        body: ListView(
+          children: [
+            Image.asset(
+              recipe.imageUrl,
+              width: 600,
+              height: 260,
+              fit: BoxFit.cover,
+            ),
+            titleSection,
+            buttonSection,
+            descriptionSection,
+          ],
+        ),
       ),
     );
   }
