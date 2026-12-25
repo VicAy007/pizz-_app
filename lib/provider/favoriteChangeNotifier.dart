@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 
-class Favoritechangenotifier with ChangeNotifier {
+class FavoritechangeNotifier with ChangeNotifier {
   bool _isFavorited;
   final int _favoriteCount;
 
-  Favoritechangenotifier(this._favoriteCount, this._isFavorited);
+  FavoritechangeNotifier(this._favoriteCount, this._isFavorited);
 
   bool get isFavorited => _isFavorited;
 

@@ -1,58 +1,56 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pizza_resto/provider/favoriteChangeNotifier.dart';
+import 'package:provider/provider.dart';
 
 class FavoriteIconWidget extends StatefulWidget {
-  final bool isFavorite;
-
-  const FavoriteIconWidget({super.key, required this.isFavorite});
+  const FavoriteIconWidget({super.key});
 
   @override
   State<FavoriteIconWidget> createState() => _FavoriteIconWidgetState();
 }
 
 class _FavoriteIconWidgetState extends State<FavoriteIconWidget> {
-  late bool _isFavorited = true;
+  bool _isFavorited = true;
 
-  @override
-  void _toggleFavorite() {
+  void _toggleFavorite(FavoritechangeNotifier notifier) {
     setState(() {
       if (_isFavorited) {
         _isFavorited = false;
       } else {
         _isFavorited = true;
       }
+
+      notifier.isFavorited = _isFavorited;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        IconButton(
-          onPressed: _toggleFavorite,
-          icon: _isFavorited
-              ? Icon(Icons.favorite)
-              : Icon(Icons.favorite_border),
-          color: Colors.red,
-        ),
-      ],
+    FavoritechangeNotifier notifier = Provider.of<FavoritechangeNotifier>(
+      context,
+    );
+    _isFavorited = notifier.isFavorited;
+    return IconButton(
+      onPressed: () => _toggleFavorite(notifier),
+      icon: _isFavorited ? Icon(Icons.favorite) : Icon(Icons.favorite_border),
+      color: Colors.red,
     );
   }
 }
 
 class FavoriteTextWidget extends StatefulWidget {
-  final int favoriteCount;
-
-  const FavoriteTextWidget({super.key, required this.favoriteCount});
+  const FavoriteTextWidget({super.key});
 
   @override
   State<FavoriteTextWidget> createState() => _FavoriteTextWidgetState();
 }
 
 class _FavoriteTextWidgetState extends State<FavoriteTextWidget> {
-  late int _favoriteCount = 41;
-
   @override
   Widget build(BuildContext context) {
-    return Text('$_favoriteCount');
+    return Consumer<FavoritechangeNotifier>(
+      builder: (context, notifier, _) =>
+          Text(notifier.favoriteCount.toString()),
+    );
   }
 }

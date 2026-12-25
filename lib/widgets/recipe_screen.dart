@@ -42,7 +42,8 @@ class RecipeScreen extends StatelessWidget {
               ],
             ),
           ),
-          FavoriteIconWidget(isFavorite: recipe.isFavorite),
+          FavoriteIconWidget(),
+          FavoriteTextWidget(),
         ],
       ),
     );
@@ -53,7 +54,7 @@ class RecipeScreen extends StatelessWidget {
     );
     return ChangeNotifierProvider(
       create: (context) =>
-          Favoritechangenotifier(recipe.favoriteCount, recipe.isFavorite),
+          FavoritechangeNotifier(recipe.favoriteCount, recipe.isFavorite),
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.orange,
