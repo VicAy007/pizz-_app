@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pizza_resto/models/recipe.dart';
 import 'package:pizza_resto/widgets/favorite_widget.dart';
+import 'package:provider/provider.dart';
 
 class RecipeScreen extends StatelessWidget {
-  const RecipeScreen({super.key});
+  final Recipe recipe;
+  const RecipeScreen({super.key, required this.recipe});
   @override
   Widget build(BuildContext context) {
     Widget buttonSection = Container(
@@ -27,28 +30,28 @@ class RecipeScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.only(bottom: 8),
                   child: Text(
-                    'Pizza facile',
+                    recipe.title,
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                 ),
                 Text(
-                  'Par Victor Emmanuel AYA',
+                  recipe.user,
                   style: TextStyle(color: Colors.grey[500], fontSize: 16),
                 ),
               ],
             ),
           ),
-          FavoriteWidget(isFavorite: false, favoriteCount: 44),
+          FavoriteWidget(
+            isFavorite: recipe.isFavorite,
+            favoriteCount: recipe.favoriteCount,
+          ),
         ],
       ),
     );
 
     Widget descriptionSection = Container(
       padding: const EdgeInsets.all(32),
-      child: Text(
-        '''1. Faire cuire dans la poêle les lardons et les champignons. \n 2. Faire bouillir les pâtes dans une casserole \n 3. Décongeler la tomate en la mettant dans une eau plate''',
-        softWrap: true,
-      ),
+      child: Text(recipe.description, softWrap: true),
     );
     return Scaffold(
       appBar: AppBar(
@@ -62,7 +65,7 @@ class RecipeScreen extends StatelessWidget {
       body: ListView(
         children: [
           Image.asset(
-            'assets/bg_image.jpg',
+            recipe.imageUrl,
             width: 600,
             height: 260,
             fit: BoxFit.cover,

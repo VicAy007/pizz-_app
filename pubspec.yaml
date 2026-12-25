@@ -37,6 +37,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_launcher_icons: ^0.14.4
   transparent_image: ^2.0.1
+  provider: ^6.1.6
 
 
 flutter_launcher_icons:
