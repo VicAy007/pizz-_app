@@ -66,11 +66,14 @@ class RecipeScreen extends StatelessWidget {
         ),
         body: ListView(
           children: [
-            Image.asset(
-              recipe.imageUrl,
-              width: 600,
-              height: 260,
-              fit: BoxFit.cover,
+            Hero(
+              tag: "imageRecipe ${recipe.title}",
+              child: Image.asset(
+                recipe.imageUrl,
+                width: 600,
+                height: 260,
+                fit: BoxFit.cover,
+              ),
             ),
             titleSection,
             buttonSection,
