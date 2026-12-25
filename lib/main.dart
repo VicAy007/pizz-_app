@@ -9,6 +9,20 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      home: RecipeScreen(),
+    );
+  }
+}
+
+
+
+class RecipeScreen extends StatelessWidget {
+  const RecipeScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
     Widget buttonSection = Container(
       padding: EdgeInsets.all(8),
       child: Row(
@@ -20,7 +34,7 @@ class MyApp extends StatelessWidget {
       ),
     );
 
-    final Widget titleSection = Container(
+    Widget titleSection = Container(
       padding: const EdgeInsets.all(8),
       child: Row(
         children: [
@@ -55,28 +69,27 @@ class MyApp extends StatelessWidget {
         softWrap: true,
       ),
     );
-
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.orange,
-          centerTitle: true,
-          title: Text(
-            'Mes recettes',
-            style: TextStyle(fontWeight: FontWeight.w500),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.orange,
+        centerTitle: true,
+        title: Text(
+          'Mes recettes',
+          style: TextStyle(fontWeight: FontWeight.w500),
+        ),
+      ),
+      body: ListView(
+        children: [
+          Image.asset(
+            'assets/bg_image.jpg',
+            width: 600,
+            height: 260,
+            fit: BoxFit.cover,
           ),
-        ),
-        body: ListView(
-          children: [
-            Image.asset('assets/bg_image.jpg'),
-            titleSection,
-            buttonSection,
-            descriptionSection,
-          ],
-        ),
+          titleSection,
+          buttonSection,
+          descriptionSection,
+        ],
       ),
     );
   }
