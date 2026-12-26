@@ -53,8 +53,7 @@ class RecipeScreen extends StatelessWidget {
       child: Text(recipe.description, softWrap: true),
     );
     return ChangeNotifierProvider(
-      create: (context) =>
-          FavoritechangeNotifier(recipe.favoriteCount, recipe.isFavorite),
+      create: (context) => FavoritechangeNotifier(recipe),
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.orange,

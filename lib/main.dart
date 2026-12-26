@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pizza_resto/route_generator.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
