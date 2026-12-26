@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pizza_resto/models/recipe.dart';
-import 'package:pizza_resto/provider/favoriteChangeNotifier.dart';
+import 'package:pizza_resto/provider/favorite_change_notifier.dart';
 import 'package:pizza_resto/widgets/favorite_widget.dart';
 import 'package:provider/provider.dart';
 

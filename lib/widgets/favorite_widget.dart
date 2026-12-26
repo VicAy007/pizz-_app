@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:pizza_resto/provider/favoriteChangeNotifier.dart';
+import 'package:pizza_resto/provider/favorite_change_notifier.dart';
 import 'package:provider/provider.dart';
 
 class FavoriteIconWidget extends StatefulWidget {

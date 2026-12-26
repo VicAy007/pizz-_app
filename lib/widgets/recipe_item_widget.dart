@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pizza_resto/models/recipe.dart';
-import 'package:pizza_resto/screens/recipe_screen.dart';
 
 class RecipeItemWidget extends StatelessWidget {
   final Recipe recipe;
@@ -10,28 +9,7 @@ class RecipeItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.push(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) =>
-                RecipeScreen(recipe: recipe),
-            transitionsBuilder:
-                (context, animation, secondaryAnimation, child) {
-                  var begin = Offset(0.0, 1.0);
-                  var end = Offset.zero;
-                  var curve = Curves.ease;
-                  var tween = Tween(
-                    begin: begin,
-                    end: end,
-                  ).chain(CurveTween(curve: curve));
-
-                  return SlideTransition(
-                    position: animation.drive(tween),
-                    child: child,
-                  );
-                },
-          ),
-        );
+        Navigator.pushNamed(context, '/recipe', arguments: recipe);
       },
       child: Card(
         margin: EdgeInsets.all(8),
