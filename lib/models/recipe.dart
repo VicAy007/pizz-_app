@@ -14,4 +14,24 @@ class Recipe {
     this.isFavorite,
     this.favoriteCount,
   );
+
+  Map<String, dynamic> toMap() {
+    return {
+      'title': title,
+      'user': user,
+      'imageUrl': imageUrl,
+      'description': description,
+      'isFavorite': isFavorite,
+      'favoriteCount': favoriteCount,
+    };
+  }
+
+  factory Recipe.fromMap(Map<String, dynamic> map) => Recipe(
+    map['title'],
+    map['user'],
+    map['imageUrl'],
+    map['description'],
+    map['isFavorite'] == 1,
+    map['favoriteCount'],
+  );
 }
