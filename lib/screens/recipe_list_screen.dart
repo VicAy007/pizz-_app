@@ -26,7 +26,11 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(centerTitle: true, title: Text('Mes recettes')),
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text('Mes recettes'),
+        animateColor: true,
+      ),
       body: FutureBuilder<List<Recipe>>(
         future: RecipeDataBase.instance.recipes(),
         builder: (BuildContext context, AsyncSnapshot<List<Recipe>> snapshot) {
@@ -48,9 +52,7 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
             itemBuilder: (context, index) {
               final recipe = recipes[index];
               return Dismissible(
-                key: ValueKey(
-                  recipe.title,
-                ), // idéalement recipe.id si disponible
+                key: ValueKey(recipe.title),
                 direction: DismissDirection.horizontal,
                 background: buildDismissBackground(
                   alignment: Alignment.centerLeft,
@@ -62,8 +64,6 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
                   setState(() {
                     RecipeDataBase.instance.deleteRecipe(recipe.title);
                   });
-
-                  // À adapter selon ta méthode DAO/DB (ex. deleteRecipe(removedRecipe.title))
 
                   if (!context.mounted) return;
                   final messenger = ScaffoldMessenger.of(context);
